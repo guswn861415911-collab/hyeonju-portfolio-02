@@ -58,7 +58,7 @@
         ${heading(3,'UI Preview','실제 화면으로 살펴보는 CINELIQ.')}
         <div class="cq-gallery">
           <div class="cq-gallery-choices" role="group" aria-label="프리뷰 화면 선택">${[['home','PC 홈'],['library','기법 라이브러리'],['detail','기법 상세'],['mobile','모바일'],['video','프리뷰 영상']].map(([id,name],i)=>`<button type="button" data-cq-shot="${id}" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
-          <figure class="cq-gallery-stage">${shot('home','CINELIQ PC 첫 화면')}<video controls playsinline preload="none" poster="images/project-posters/cineliq.jpg" aria-label="CINELIQ 웹사이트 프리뷰 영상" hidden></video><figcaption>PC 홈 화면</figcaption></figure>
+          <figure class="cq-gallery-stage">${shot('home','CINELIQ PC 첫 화면')}<video controls muted playsinline preload="none" poster="images/project-posters/cineliq.jpg" aria-label="CINELIQ 웹사이트 프리뷰 영상" hidden></video><figcaption>PC 홈 화면</figcaption></figure>
         </div>
       </section>
       <section id="cq-panel-4" role="tabpanel" aria-labelledby="cq-tab-4" class="db-panel db-live-panel cq-wide" tabindex="0" hidden>
@@ -114,7 +114,7 @@
   modal.querySelectorAll('[data-cq-shot]').forEach(button=>button.addEventListener('click',()=>{
     const key=button.dataset.cqShot;video.pause();video.hidden=key!=='video';galleryImage.hidden=key==='video';
     gallery.classList.toggle('is-mobile',key==='mobile');
-    if(key==='video'){if(!video.getAttribute('src'))video.src='videos/cineliq-preview.mp4';}
+    if(key==='video'){video.muted=true;if(!video.getAttribute('src'))video.src='videos/cineliq-preview.mp4';}
     else{galleryImage.src=`images/cineliq-case/${key}.png`;galleryImage.alt=`CINELIQ ${button.textContent} 실제 화면`;}
     gallery.querySelector('figcaption').textContent=button.textContent;
     modal.querySelectorAll('[data-cq-shot]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
