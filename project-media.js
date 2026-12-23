@@ -43,10 +43,50 @@
   modal.innerHTML = `<button type="button" class="ac-close" aria-label="프로젝트 모달 닫기">×</button><div class="pm-layout"><div class="pm-copy"><p class="pm-kicker"></p><h2 id="mediaProjectTitle"></h2><div class="pm-description"><h3>작품 설명</h3><div class="pm-paragraphs"></div></div><section class="pm-role"><h3>기여 역할</h3><p></p></section><section class="pm-tools"><h3>기술 및 제작 방식</h3><p></p></section><section class="pm-features"><h3>주요 기능</h3><ul></ul></section><div class="pm-tags"></div><div class="pm-actions"></div></div><div class="pm-media"><div class="pm-device"><video controls playsinline preload="none"></video></div></div></div>`;
   document.body.append(modal);
   const video = modal.querySelector('video');
+  const preview = document.querySelector('[data-media-project="spring-bloom"] video');
+  if (preview) {
+    const backdrop = document.createElement('canvas');
+    backdrop.width = 144;
+    backdrop.height = 256;
+    backdrop.setAttribute('aria-hidden','true');
+    backdrop.style.backgroundImage = 'url(' + preview.poster + ')';
+    preview.before(backdrop);
+    const ctx = backdrop.getContext('2d');
+    const paint = () => {
+      if (preview.readyState >= 2) ctx.drawImage(preview,0,0,144,256);
+    };
+    let frame;
+    function draw() {
+      paint();
+      if (!preview.paused) frame = requestAnimationFrame(draw);
+    }
+    preview.addEventListener('playing',()=>{cancelAnimationFrame(frame);draw();});
+    preview.addEventListener('pause',()=>cancelAnimationFrame(frame));
+    preview.addEventListener('seeked',paint);
+  }
+  const reel = document.createElement('div');
+  reel.className = 'spring-reel';
+  reel.hidden = true;
+  const icon = path => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
+  reel.innerHTML = `<div class="spring-status" aria-hidden="true">9:41 <span>▂▄▆　5G ▰</span></div>
+    <div class="spring-bar"><button type="button" aria-label="프로젝트 닫기">${icon('M15 4 7 12l8 8')}</button>릴스</div>
+    <div class="spring-stage"><div class="spring-icons" aria-hidden="true">
+      ${icon('M12 21 3 12C-2 5 7-1 12 6 17-1 26 5 21 12Z')}
+      ${icon('M21 11a9 9 0 1 0-5 8l5 2-1-6q1-2 1-4')}
+      ${icon('M2 4h20l-8 17-4-10zM10 11 22 4')}
+      ${icon('M5 3h14v18l-7-5-7 5z')}
+    </div></div>
+    <div class="spring-caption"><b>봄날엔 피어나봄</b><br>봄의 감각을 담은 AI 숏폼 디저트 캠페인</div>
+    <a class="spring-comment" href="${projects['spring-bloom'].link}" target="_blank" rel="noopener noreferrer">Instagram에서 댓글 보기 ↗</a>`;
+  reel.querySelector('button').onclick = () => modal.close();
+  const device = video.parentElement;
+  device.append(reel);
   let opener, previousOverflow, cursorLayers = [];
   function render(slug) {
     const project = projects[slug], registry = window.portfolioProjects.find(p=>p.slug===slug);
     modal.dataset.projectSlug = slug;
+    reel.hidden = slug !== 'spring-bloom';
+    (reel.hidden ? device : reel.querySelector('.spring-stage')).prepend(video);
     modal.querySelector('.pm-kicker').textContent = registry.kicker;
     modal.querySelector('h2').textContent = project.title;
     modal.querySelector('.pm-paragraphs').replaceChildren(...project.paragraphs.map(text=>{const p=document.createElement('p');p.textContent=text;return p;}));

@@ -23,11 +23,26 @@
 .pm-device { padding:10px; border:1px solid #45505a; border-radius:24px; background:#222a32; box-shadow:0 22px 40px #14233330; }
 .pm-device video { display:block; width:100%; height:auto; max-height:65dvh; aspect-ratio:16/9; object-fit:contain; background:#080808; border-radius:14px; }
 #projectMediaModal [hidden] { display:none; }
-[data-media-project="spring-bloom"] .new-project-preview video { background:#171717; }
+[data-media-project="spring-bloom"] .new-project-preview { position:relative; background:#111; }
+[data-media-project="spring-bloom"] .new-project-preview canvas {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background-size:cover;
+  background-position:center; filter:blur(16px) brightness(.8); transform:scale(1.18); opacity:.8; pointer-events:none;
+}
+[data-media-project="spring-bloom"] .new-project-preview video { position:relative; background:transparent; }
 #projectMediaModal[data-project-slug="spring-bloom"] .pm-device {
-  width:min(100%, 280px, 32dvh); margin:auto; padding:24px 0;
+  width:min(100%, 310px, max(250px, 31dvh)); margin:auto; padding:0; overflow:hidden;
   background:#050505; border:7px solid #29323d; border-radius:40px;
 }
+.spring-reel { color:white; font-size:12px; line-height:1.5; }
+.spring-status,.spring-bar { display:flex; align-items:center; padding:9px 19px 0; font-weight:700; }
+.spring-status { justify-content:space-between; font-size:11px; }
+.spring-bar { padding:0 8px; font-size:15px; }
+.spring-bar button { display:grid; place-items:center; width:36px; height:36px; background:none; border:0; color:white; cursor:pointer; }
+.spring-stage { position:relative; }
+.spring-icons { position:absolute; right:10px; bottom:68px; display:grid; gap:15px; filter:drop-shadow(0 1px 3px #0009); pointer-events:none; }
+.spring-caption { padding:10px 14px; color:#ddd; font-size:11px; }
+.spring-caption b { font-size:13px; color:white; }
+.spring-comment { display:block; margin:0 14px 14px; padding:8px 12px; border-radius:24px; background:#252525; color:#ddd; font-size:11px; }
 #projectMediaModal[data-project-slug="spring-bloom"] video {
   aspect-ratio:9/16; max-height:none; object-fit:contain; border-radius:0;
 }
