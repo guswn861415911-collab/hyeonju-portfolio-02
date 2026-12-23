@@ -15,7 +15,7 @@
 #cineliqModal .db-project-meta b { font-size:10px; }
 #cineliqModal .db-project-meta p { font-size:clamp(10px,.9cqw,13px); line-height:1.6; overflow-wrap:anywhere; }
 #cineliqModal .db-team-label { font-size:8px; padding:4px 6px; }
-#cineliqModal .db-tags span,
+#cineliqModal .db-tags span { background:var(--cineliq-accent); color:var(--cineliq-accent-text); }
 #cineliqModal .db-footer a { background:#0B0B0B; color:#FFFFFF; }
 #cineliqModal .db-tabs button[aria-selected="true"] { background:var(--cineliq-accent); color:var(--cineliq-accent-text); }
 #cineliqModal .db-panel-heading > b { color:var(--cineliq-accent-dark); }
@@ -46,7 +46,7 @@
 #cineliqModal .cq-feature-grid p, #cineliqModal .cq-design-grid p { font-size:13px; color:#7b86a6; line-height:1.7; }
 #cineliqModal .cq-gallery-choices { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
 #cineliqModal .cq-gallery-choices button { border:1px solid #d5dfeb; border-radius:24px; padding:10px 14px; background:#fff; color:#234566; cursor:pointer; font-size:12px; }
-#cineliqModal .cq-gallery-choices button[aria-pressed="true"] { background:#fffc38; color:#080808; }
+#cineliqModal .cq-gallery-choices button[aria-pressed="true"] { background:var(--cineliq-accent); color:var(--cineliq-accent-text); }
 #cineliqModal .cq-gallery-stage { margin:0; text-align:center; }
 #cineliqModal .cq-gallery-stage img, #cineliqModal .cq-gallery-stage video { width:100%; height:auto; display:block; border:1px solid #d5dfeb; border-radius:12px; background:#000; }
 #cineliqModal .cq-gallery-stage.is-mobile img { width:min(100%,340px); margin:auto; }

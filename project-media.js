@@ -15,6 +15,17 @@
       tags:['UI/UX Design','Web Service','Responsive Web','AI Creative'],
       link:'https://cineliq.art/', linkLabel:'Visit CINELIQ'
     },
+    'spring-bloom': {
+      title:'봄날엔 피어나봄',
+      paragraphs:[
+        '디저트의 형태와 계절감을 바탕으로,\n봄이 피어나는 순간을 감각적으로 표현한 AI 기반 세로형 숏폼 영상 프로젝트입니다.',
+        '꽃이 피어나는 이미지와 부드러운 질감,\n봄의 분위기를 연상시키는 연출을 중심으로\n짧은 러닝타임 안에 감성적인 브랜드 무드를 전달하고자 했습니다.',
+        '기획부터 이미지 구성, 영상 제작 흐름까지\n하나의 톤앤무드로 연결해 완성한 공모전 출품작입니다.'
+      ],
+      role:'콘텐츠 기획, 이미지 구성, AI 영상 제작, 편집 기획',
+      tags:['9:16 Vertical','Short-form','Contest Entry','AI Video','출품작'],
+      link:'https://www.instagram.com/p/DhNWbejSWNm/', linkLabel:'View on Instagram'
+    },
     'seoul-night': {
       title:'서울 29초영화제',
       paragraphs:[
@@ -49,7 +60,7 @@
     modal.scrollTop=0;
   }
   modal.renderProject=render;
-  document.querySelectorAll('[data-media-project="seoul-night"]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-media-project="seoul-night"], [data-media-project="spring-bloom"]').forEach(button=>button.addEventListener('click',()=>{
     if(modal.open)return;
     opener=button;previousOverflow=document.body.style.overflow;
     document.querySelectorAll('video').forEach(v=>v.pause());

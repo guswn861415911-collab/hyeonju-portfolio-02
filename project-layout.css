@@ -23,6 +23,21 @@
 .pm-device { padding:10px; border:1px solid #45505a; border-radius:24px; background:#222a32; box-shadow:0 22px 40px #14233330; }
 .pm-device video { display:block; width:100%; height:auto; max-height:65dvh; aspect-ratio:16/9; object-fit:contain; background:#080808; border-radius:14px; }
 #projectMediaModal [hidden] { display:none; }
+[data-media-project="spring-bloom"] .new-project-preview video { background:#171717; }
+#projectMediaModal[data-project-slug="spring-bloom"] .pm-device {
+  width:min(100%, 280px, 32dvh); margin:auto; padding:24px 0;
+  background:#050505; border:7px solid #29323d; border-radius:40px;
+}
+#projectMediaModal[data-project-slug="spring-bloom"] video {
+  aspect-ratio:9/16; max-height:none; object-fit:contain; border-radius:0;
+}
+@media (min-width:768px) and (max-width:900px) {
+  #projectMediaModal[data-project-slug="spring-bloom"] .pm-copy { display:contents; }
+  #projectMediaModal[data-project-slug="spring-bloom"] .pm-layout { display:grid; grid-template-columns:minmax(0,55fr) minmax(0,45fr); gap:0 18px; }
+  #projectMediaModal[data-project-slug="spring-bloom"] .pm-copy > * { grid-column:1; }
+  #projectMediaModal[data-project-slug="spring-bloom"] .pm-copy > .pm-media { grid-area:1 / 2 / 8 / 3; align-self:center; }
+  #projectMediaModal[data-project-slug="spring-bloom"] .pm-actions { grid-row:6; }
+}
 @media(min-width:901px) {
   body #projectVideoModalPanel, body #detailPageModal .detail-page-modal { display:grid !important; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) !important; align-items:start !important; gap:30px !important; max-height:92dvh !important; overflow:auto !important; min-height:0 !important; }
   body #projectVideoModalPanel > .shorts-modal-copy, body #detailPageModal .detail-page-modal-copy { min-width:0; width:100% !important; max-width:none !important; }
