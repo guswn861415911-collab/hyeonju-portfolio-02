@@ -4,7 +4,7 @@ window.portfolioProjects = [
   {slug:'hangeul', selector:'[data-award-case="hangeul"]', modal:'awardCaseModal'},
   {slug:'cosmetics', selector:'[data-award-case="cosmetics"]', modal:'awardCaseModal'},
   {slug:'hunmin', selector:'[data-video-open][data-project-number="02"]', modal:'projectVideoModal', close:'#projectModalClose'},
-  {slug:'spring-bloom', selector:'[data-media-project="spring-bloom"]', modal:'projectMediaModal', category:'video', title:'봄날엔 피어나봄', subtitle:'9:16 · Vertical short-form video', kicker:'CONTEST ENTRY SHORT-FORM', poster:'images/project-posters/spring-bloom.jpg', video:'videos/spring-bloom.mp4'},
+  {slug:'spring-bloom', selector:'[data-media-project="spring-bloom"]', modal:'projectMediaModal', category:'video', title:'봄날엔 AI런맛어때? 공모전', subtitle:'9:16 · Vertical short-form video', kicker:'CONTEST ENTRY SHORT-FORM', poster:'images/project-posters/spring-bloom.jpg', video:'videos/spring-bloom.mp4'},
   {slug:'icn', selector:'[data-video-open][data-project-number="13"]', modal:'projectVideoModal', close:'#projectModalClose'},
   {slug:'seoul-night', selector:'[data-media-project="seoul-night"]', modal:'projectMediaModal', category:'video', title:'서울 29초영화제', subtitle:'AI short film · Contest entry', kicker:'AI SHORT FILM / CONTEST ENTRY', poster:'images/project-posters/seoul-night.jpg', video:'videos/seoul-night.mp4'},
   {slug:'dippingbook', selector:'[data-dippingbook-open]', modal:'dippingbookModal'},

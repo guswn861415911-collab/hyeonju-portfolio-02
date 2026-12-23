@@ -16,7 +16,7 @@
       link:'https://cineliq.art/', linkLabel:'Visit CINELIQ'
     },
     'spring-bloom': {
-      title:'봄날엔 피어나봄',
+      title:'봄날엔 AI런맛어때? 공모전',
       paragraphs:[
         '디저트의 형태와 계절감을 바탕으로,\n봄이 피어나는 순간을 감각적으로 표현한 AI 기반 세로형 숏폼 영상 프로젝트입니다.',
         '꽃이 피어나는 이미지와 부드러운 질감,\n봄의 분위기를 연상시키는 연출을 중심으로\n짧은 러닝타임 안에 감성적인 브랜드 무드를 전달하고자 했습니다.',
@@ -76,7 +76,7 @@
       ${icon('M2 4h20l-8 17-4-10zM10 11 22 4')}
       ${icon('M5 3h14v18l-7-5-7 5z')}
     </div></div>
-    <div class="spring-caption"><b>봄날엔 피어나봄</b><br>봄의 감각을 담은 AI 숏폼 디저트 캠페인</div>
+    <div class="spring-caption"><b>봄날엔 AI런맛어때? 공모전</b><br>봄의 감각을 담은 AI 숏폼 디저트 캠페인</div>
     <a class="spring-comment" href="${projects['spring-bloom'].link}" target="_blank" rel="noopener noreferrer">Instagram에서 댓글 보기 ↗</a>`;
   reel.querySelector('button').onclick = () => modal.close();
   const device = video.parentElement;
