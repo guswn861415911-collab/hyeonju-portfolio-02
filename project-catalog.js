@@ -21,7 +21,15 @@ window.portfolioProjects = [
 (() => {
   const grid = document.getElementById('projectGrid');
   if (!grid) return;
-  for (const project of window.portfolioProjects) {
+  const folderColors = [
+    { surface: '#EEE5A8', tab: '#E4D78C' },
+    { surface: '#EBCBCB', tab: '#DEB4B6' },
+    { surface: '#DCD3EB', tab: '#CABDE0' },
+    { surface: '#CCDDEB', tab: '#B5CDDF' },
+    { surface: '#D8E4C4', tab: '#C3D5AB' },
+    { surface: '#E8C2B8', tab: '#DDA89C' }
+  ];
+  for (const [index, project] of window.portfolioProjects.entries()) {
     if (project.video && !grid.querySelector(project.selector)) {
       const card = document.createElement('button');
       card.type = 'button'; card.className = 'folder-card ' + (project.category === 'web' ? 'folder-butter' : 'folder-peach');
@@ -31,6 +39,12 @@ window.portfolioProjects = [
       grid.append(card);
     }
     const card = grid.querySelector(project.selector);
-    if (card) { card.dataset.projectSlug = project.slug; grid.append(card); }
+    if (card) {
+      card.dataset.projectSlug = project.slug;
+      const { surface, tab } = folderColors[index % folderColors.length];
+      card.style.setProperty('--folder-color', surface);
+      card.querySelector('.folder-tab-piece')?.style.setProperty('--folder-color', tab);
+      grid.append(card);
+    }
   }
 })();
